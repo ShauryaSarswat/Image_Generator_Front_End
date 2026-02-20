@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Image Generator</title>
+  <title>AI Image Generator</title>
   <!-- Bootstrap CSS -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
@@ -12,6 +12,18 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="#">AI Image Generator</a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto" id="navLinks">
+          <!-- Links will be injected via JS -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
   <div class="container py-5">
     <h1 class="text-center mb-4">AI Image Generator</h1>
 
@@ -41,5 +53,34 @@
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
+  <script>
+    // Navbar logic
+    const navLinks = document.getElementById("navLinks");
+    const token = localStorage.getItem("token");
+
+    if (token) {
+      // Logged in → show logout
+      navLinks.innerHTML = `
+        <li class="nav-item">
+          <button id="logoutBtn" class="btn btn-outline-danger">Logout</button>
+        </li>
+      `;
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("token");
+        window.location.reload(); // reload page to show login/register links
+      });
+    } else {
+      // Not logged in → show login/register
+      navLinks.innerHTML = `
+        <li class="nav-item me-2">
+          <a class="btn btn-outline-primary" href="login.html">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-primary" href="register.html">Register</a>
+        </li>
+      `;
+    }
+  </script>
 </body>
 </html>
