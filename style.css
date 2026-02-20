@@ -1,0 +1,23 @@
+body {
+  background-color: #f7f7f7;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h1 {
+  color: #333;
+}
+
+#results img {
+  border-radius: 8px;
+  object-fit: cover;
+  height: 250px;
+  width: 100%;
+}
+
+.card {
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
