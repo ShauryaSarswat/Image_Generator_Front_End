@@ -10,22 +10,29 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
+  <!-- Bootstrap icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+  />
 </head>
 <body>
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container">
       <a class="navbar-brand" href="#">AI Image Generator</a>
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto" id="navLinks">
-          <!-- Links will be injected via JS -->
-        </ul>
+        <ul class="navbar-nav ms-auto" id="navLinks"></ul>
       </div>
     </div>
   </nav>
 
   <div class="container py-5">
-    <h1 class="text-center mb-4">AI Image Generator</h1>
+    <!-- Alert for not logged in -->
+    <div id="notLoggedInAlert" class="alert alert-danger alert-dismissible fade show" role="alert" style="display:none;">
+      The Image Generation is only available after login
+      <button type="button" class="btn-close" aria-label="Close" onclick="this.parentElement.style.display='none'"></button>
+    </div>
 
     <!-- Prompt input -->
     <div class="input-group mb-3">
@@ -38,7 +45,7 @@
       <button id="generateBtn" class="btn btn-primary">Generate</button>
     </div>
 
-    <!-- Loading -->
+    <!-- Loading spinner -->
     <div id="loading" class="text-center my-3" style="display: none;">
       <div class="spinner-border text-primary" role="status">
         <span class="visually-hidden">Loading...</span>
@@ -46,41 +53,12 @@
       <p>Generating image...</p>
     </div>
 
-    <!-- Image results -->
+    <!-- Results -->
     <div id="results" class="row mt-4"></div>
   </div>
 
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
-  <script>
-    // Navbar logic
-    const navLinks = document.getElementById("navLinks");
-    const token = localStorage.getItem("token");
-
-    if (token) {
-      // Logged in → show logout
-      navLinks.innerHTML = `
-        <li class="nav-item">
-          <button id="logoutBtn" class="btn btn-outline-danger">Logout</button>
-        </li>
-      `;
-
-      document.getElementById("logoutBtn").addEventListener("click", () => {
-        localStorage.removeItem("token");
-        window.location.reload(); // reload page to show login/register links
-      });
-    } else {
-      // Not logged in → show login/register
-      navLinks.innerHTML = `
-        <li class="nav-item me-2">
-          <a class="btn btn-outline-primary" href="login.html">Login</a>
-        </li>
-        <li class="nav-item">
-          <a class="btn btn-primary" href="register.html">Register</a>
-        </li>
-      `;
-    }
-  </script>
 </body>
 </html>

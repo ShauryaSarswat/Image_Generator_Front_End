@@ -21,3 +21,7 @@ h1 {
 .card:hover {
   transform: scale(1.05);
 }
+
+.navbar .bi-person-circle {
+  font-size: 1.8rem;
+}
